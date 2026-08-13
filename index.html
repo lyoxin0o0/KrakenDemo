@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="給程式開發初學者的 Git 互動入門指南">
+  <title>Git 起步走｜初學者開發指南</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;600;700;900&display=swap');
+
+    :root {
+      --ink: #17211b; --muted: #667069; --paper: #f5f2e9; --card: #fffdf7;
+      --green: #154f3b; --lime: #b9e769; --orange: #f16b3b; --line: #d9d7cb;
+      --shadow: 0 18px 50px rgba(34, 49, 40, .1);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; color: var(--ink); background: var(--paper); font-family: "Noto Sans TC", sans-serif; line-height: 1.7; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .noise { position: fixed; inset: 0; pointer-events: none; opacity: .035; z-index: 10; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+    .wrap { width: min(1120px, calc(100% - 40px)); margin: auto; }
+    nav { height: 76px; display: flex; align-items: center; justify-content: space-between; }
+    .brand { display: flex; align-items: center; gap: 11px; font-weight: 900; letter-spacing: -.03em; font-size: 20px; }
+    .logo { width: 36px; height: 36px; display: grid; place-items: center; background: var(--orange); color: white; border-radius: 10px; transform: rotate(-4deg); font-family: "DM Mono"; }
+    .nav-links { display: flex; gap: 28px; font-size: 14px; font-weight: 600; color: var(--muted); }
+    .nav-links a:hover { color: var(--orange); }
+
+    .hero { min-height: 650px; display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; gap: 70px; padding: 65px 0 100px; }
+    .eyebrow { display: inline-flex; gap: 9px; align-items: center; padding: 6px 12px; border: 1px solid var(--line); border-radius: 99px; font-size: 13px; font-weight: 700; color: var(--green); background: rgba(255,255,255,.4); }
+    .dot { width: 7px; height: 7px; background: var(--lime); border-radius: 50%; box-shadow: 0 0 0 4px rgba(185,231,105,.22); }
+    h1 { margin: 22px 0; font-size: clamp(52px, 7vw, 92px); line-height: .98; letter-spacing: -.065em; font-weight: 900; }
+    h1 em { color: var(--orange); font-style: normal; position: relative; }
+    .lead { max-width: 560px; font-size: 18px; color: var(--muted); }
+    .actions { display: flex; align-items: center; gap: 14px; margin-top: 34px; }
+    .btn { border: 0; border-radius: 12px; padding: 13px 20px; cursor: pointer; font-weight: 700; transition: .2s; }
+    .btn-primary { background: var(--green); color: white; box-shadow: 0 8px 20px rgba(21,79,59,.18); }
+    .btn-primary:hover { transform: translateY(-2px); }
+    .btn-ghost { background: transparent; border: 1px solid var(--line); }
+    .terminal { background: #17211b; border-radius: 20px; color: #edf5ef; box-shadow: 22px 26px 0 var(--lime), var(--shadow); overflow: hidden; transform: rotate(1.5deg); }
+    .terminal-top { display: flex; align-items: center; gap: 7px; padding: 15px 18px; background: #202d25; }
+    .terminal-top i { width: 10px; height: 10px; border-radius: 50%; background: #ff6b59; }
+    .terminal-top i:nth-child(2) { background: #ffc85a; } .terminal-top i:nth-child(3) { background: #63d88a; }
+    .terminal-title { margin-left: auto; font: 11px "DM Mono"; color: #91a097; }
+    pre { margin: 0; padding: 28px; overflow: auto; font: 14px/1.9 "DM Mono", monospace; }
+    .prompt { color: var(--lime); } .comment { color: #809188; } .accent { color: #ff9b76; }
+
+    section { padding: 90px 0; }
+    .section-head { display: flex; justify-content: space-between; gap: 40px; align-items: end; margin-bottom: 42px; }
+    .kicker { color: var(--orange); font: 500 13px "DM Mono"; letter-spacing: .12em; text-transform: uppercase; }
+    h2 { margin: 7px 0 0; font-size: clamp(32px, 4vw, 52px); line-height: 1.15; letter-spacing: -.045em; }
+    .section-head p { max-width: 430px; margin: 0; color: var(--muted); }
+    .concept-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .concept { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 28px; transition: .25s; }
+    .concept:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
+    .concept .num { font: 500 12px "DM Mono"; color: var(--orange); }
+    .concept h3 { margin: 36px 0 8px; font-size: 22px; }
+    .concept p { margin: 0; color: var(--muted); font-size: 15px; }
+
+    .workflow-section { background: var(--green); color: white; }
+    .workflow-section .kicker { color: var(--lime); } .workflow-section .section-head p { color: #bad0c5; }
+    .flow { display: grid; grid-template-columns: repeat(4, 1fr); }
+    .flow-item { position: relative; padding: 30px 26px 25px; border-left: 1px solid rgba(255,255,255,.18); }
+    .flow-item:last-child { border-right: 1px solid rgba(255,255,255,.18); }
+    .flow-icon { width: 46px; height: 46px; display: grid; place-items: center; background: var(--lime); color: var(--green); border-radius: 50%; font: 600 16px "DM Mono"; }
+    .flow-item:not(:last-child)::after { content: '→'; position: absolute; right: -10px; top: 41px; color: var(--lime); z-index: 2; }
+    .flow-item h3 { margin: 24px 0 8px; } .flow-item p { margin: 0; color: #bad0c5; font-size: 14px; }
+
+    .commands { display: grid; grid-template-columns: 240px 1fr; border: 1px solid var(--line); border-radius: 18px; overflow: hidden; background: var(--card); }
+    .tabs { padding: 12px; border-right: 1px solid var(--line); background: #eeece3; }
+    .tab { display: block; width: 100%; padding: 13px 15px; border: 0; border-radius: 9px; text-align: left; background: transparent; color: var(--muted); cursor: pointer; font-weight: 700; }
+    .tab.active { background: var(--green); color: white; }
+    .command-panel { padding: 28px 32px; }
+    .command-row { display: flex; justify-content: space-between; gap: 20px; padding: 17px 0; border-bottom: 1px solid var(--line); }
+    .command-row:last-child { border: 0; }
+    code { font-family: "DM Mono", monospace; background: #e7ecd9; color: var(--green); border-radius: 6px; padding: 3px 7px; font-size: 13px; }
+    .command-row span { color: var(--muted); font-size: 14px; text-align: right; }
+
+    .branch-demo { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .branch-card, .quiz { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 30px; }
+    .branch-visual { padding: 22px 0 8px; }
+    .branch-line { display: flex; gap: 18px; align-items: center; min-height: 62px; }
+    .branch-label { width: 76px; font: 12px "DM Mono"; color: var(--muted); }
+    .commit { width: 25px; height: 25px; border: 6px solid var(--orange); background: var(--card); border-radius: 50%; position: relative; }
+    .commit::after { content: ''; position: absolute; width: 20px; height: 3px; background: var(--orange); top: 5px; left: 19px; }
+    .commit:last-child::after { display: none; } .feature .commit { border-color: var(--lime); } .feature .commit::after { background: var(--lime); }
+    .quiz h3, .branch-card h3 { margin-top: 0; font-size: 22px; }
+    .option { width: 100%; margin: 6px 0; padding: 12px 14px; border: 1px solid var(--line); border-radius: 9px; background: white; text-align: left; cursor: pointer; }
+    .option:hover { border-color: var(--green); } .option.correct { background: #e8f7d1; border-color: #7cad36; } .option.wrong { background: #ffe6df; border-color: var(--orange); }
+    #feedback { min-height: 28px; margin: 10px 0 0; font-weight: 700; font-size: 14px; }
+
+    footer { padding: 36px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+    footer .wrap { display: flex; justify-content: space-between; }
+    .reveal { opacity: 0; transform: translateY(20px); transition: .6s ease; } .reveal.show { opacity: 1; transform: none; }
+    @media (max-width: 800px) {
+      .nav-links { display: none; } .hero { grid-template-columns: 1fr; padding-top: 40px; gap: 60px; }
+      .terminal { transform: none; box-shadow: 10px 12px 0 var(--lime); } .concept-grid { grid-template-columns: 1fr; }
+      .section-head { display: block; } .section-head p { margin-top: 16px; } .flow { grid-template-columns: 1fr 1fr; }
+      .flow-item:nth-child(2) { border-right: 1px solid rgba(255,255,255,.18); }
+      .commands { grid-template-columns: 1fr; } .tabs { border-right: 0; display: flex; overflow: auto; } .tab { white-space: nowrap; width: auto; }
+      .branch-demo { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 500px) { .wrap { width: min(100% - 26px, 1120px); } .flow { grid-template-columns: 1fr; } .flow-item { border-right: 1px solid rgba(255,255,255,.18); } h1 { font-size: 50px; } .command-row { display: block; } .command-row span { display: block; text-align: left; margin-top: 8px; } }
+  </style>
+</head>
+<body>
+  <div class="noise"></div>
+  <header class="wrap">
+    <nav>
+      <a class="brand" href="#top"><span class="logo">git</span> 起步走</a>
+      <div class="nav-links"><a href="#concept">核心概念</a><a href="#workflow">開發流程</a><a href="#commands">常用指令</a><a href="#practice">實戰練習</a></div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <div class="hero wrap">
+      <div>
+        <span class="eyebrow"><span class="dot"></span> 給開發新手的版本控制指南</span>
+        <h1>讓每次修改<br>都有<em>跡</em>可循。</h1>
+        <p class="lead">Git 就像程式碼的時光機。它記錄每一次變更，讓你放心嘗試、隨時復原，也能與團隊流暢協作。</p>
+        <div class="actions"><a class="btn btn-primary" href="#concept">開始學習 ↓</a><a class="btn btn-ghost" href="#commands">速查指令</a></div>
+      </div>
+      <div class="terminal" aria-label="Git 指令終端機範例">
+        <div class="terminal-top"><i></i><i></i><i></i><span class="terminal-title">~/my-first-project</span></div>
+        <pre><span class="comment"># 建立你的第一個 Git 專案</span>
+<span class="prompt">$</span> git init
+Initialized empty Git repository
+
+<span class="prompt">$</span> git add index.html
+<span class="prompt">$</span> git commit -m <span class="accent">"完成首頁"</span>
+[main 8fd4a21] 完成首頁
+ 1 file changed, 128 insertions(+)
+
+<span class="prompt">$</span> git status
+On branch main
+<span class="prompt">nothing to commit, working tree clean ✓</span></pre>
+      </div>
+    </div>
+
+    <section id="concept">
+      <div class="wrap">
+        <div class="section-head reveal"><div><span class="kicker">01 / Mental Model</span><h2>先搞懂三個核心概念</h2></div><p>不用死背指令。先理解檔案如何在三個區域之間移動，Git 的操作就會變得很直覺。</p></div>
+        <div class="concept-grid">
+          <article class="concept reveal"><span class="num">01 — EDIT</span><h3>工作目錄</h3><p>你實際編輯檔案的地方。新增、修改或刪除的內容，都先發生在這裡。</p></article>
+          <article class="concept reveal"><span class="num">02 — STAGE</span><h3>暫存區</h3><p>用 <code>git add</code> 挑選這次要記錄的變更，像把商品放進購物車。</p></article>
+          <article class="concept reveal"><span class="num">03 — COMMIT</span><h3>儲存庫</h3><p>用 <code>git commit</code> 正式保存快照，並留下清楚的修改說明。</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="workflow-section" id="workflow">
+      <div class="wrap">
+        <div class="section-head reveal"><div><span class="kicker">02 / Daily Workflow</span><h2>每天都會用到的流程</h2></div><p>一個好的提交只處理一件事。小步修改、清楚記錄，未來的你會感謝現在的你。</p></div>
+        <div class="flow reveal">
+          <article class="flow-item"><div class="flow-icon">01</div><h3>修改 Edit</h3><p>撰寫程式碼，完成一個小而明確的改動。</p></article>
+          <article class="flow-item"><div class="flow-icon">02</div><h3>檢查 Check</h3><p>用 git status 與 git diff 確認修改內容。</p></article>
+          <article class="flow-item"><div class="flow-icon">03</div><h3>暫存 Stage</h3><p>用 git add 選擇要放進這次版本的檔案。</p></article>
+          <article class="flow-item"><div class="flow-icon">04</div><h3>提交 Commit</h3><p>寫下具體訊息，為修改建立一個版本快照。</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="commands">
+      <div class="wrap">
+        <div class="section-head reveal"><div><span class="kicker">03 / Cheat Sheet</span><h2>初學者指令速查</h2></div><p>依情境分類的實用指令。切換左側頁籤，找到你現在需要的操作。</p></div>
+        <div class="commands reveal">
+          <div class="tabs" role="tablist">
+            <button class="tab active" data-tab="start">建立與設定</button><button class="tab" data-tab="daily">日常操作</button><button class="tab" data-tab="branch">分支協作</button><button class="tab" data-tab="remote">遠端同步</button>
+          </div>
+          <div class="command-panel" id="commandPanel"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="practice">
+      <div class="wrap">
+        <div class="section-head reveal"><div><span class="kicker">04 / Branch & Practice</span><h2>用分支放心地實驗</h2></div><p>分支是一條獨立的開發路線。功能完成後再合併回主線，避免未完成的程式影響正式版本。</p></div>
+        <div class="branch-demo">
+          <article class="branch-card reveal"><h3>分支怎麼運作？</h3><p style="color:var(--muted)">從 main 岔出 feature，完成後再合併回來。</p><div class="branch-visual"><div class="branch-line"><span class="branch-label">main</span><i class="commit"></i><i class="commit"></i><i class="commit"></i></div><div class="branch-line feature"><span class="branch-label">feature</span><span style="width:42px"></span><i class="commit"></i><i class="commit"></i></div></div><p><code>git switch -c feature/login</code></p></article>
+          <article class="quiz reveal"><h3>快速測驗</h3><p>你修改了 3 個檔案，但這次只想提交 <code>index.html</code>，該用哪個指令？</p><button class="option" data-correct="false">git add .</button><button class="option" data-correct="true">git add index.html</button><button class="option" data-correct="false">git commit index.html</button><p id="feedback" aria-live="polite"></p></article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="wrap"><span>Git 起步走 · 從第一個 commit 開始</span><span>持續練習，放心犯錯。</span></div></footer>
+  <script>
+    const commandData = {
+      start: [['git init','將目前資料夾初始化為 Git 儲存庫'], ['git clone &lt;網址&gt;','下載一份遠端專案'], ['git config --global user.name "名字"','設定提交紀錄中的作者名稱']],
+      daily: [['git status','查看目前檔案狀態'], ['git diff','查看尚未暫存的修改'], ['git add &lt;檔案&gt;','把指定變更加入暫存區'], ['git commit -m "訊息"','建立一次版本快照'], ['git log --oneline','簡潔查看提交歷史']],
+      branch: [['git branch','列出所有本機分支'], ['git switch -c &lt;名稱&gt;','建立並切換到新分支'], ['git switch main','切換回 main 分支'], ['git merge &lt;分支&gt;','將指定分支合併至目前分支']],
+      remote: [['git remote -v','查看遠端儲存庫位置'], ['git pull','取得並合併遠端最新版本'], ['git push','將本機提交推送到遠端'], ['git push -u origin &lt;分支&gt;','首次推送新分支並建立追蹤']]
+    };
+    const panel = document.querySelector('#commandPanel');
+    function showCommands(key) { panel.innerHTML = commandData[key].map(([cmd, desc]) => `<div class="command-row"><code>${cmd}</code><span>${desc}</span></div>`).join(''); }
+    showCommands('start');
+    document.querySelectorAll('.tab').forEach(tab => tab.addEventListener('click', () => { document.querySelector('.tab.active').classList.remove('active'); tab.classList.add('active'); showCommands(tab.dataset.tab); }));
+    document.querySelectorAll('.option').forEach(option => option.addEventListener('click', () => {
+      document.querySelectorAll('.option').forEach(o => o.classList.remove('correct','wrong'));
+      const right = option.dataset.correct === 'true'; option.classList.add(right ? 'correct' : 'wrong');
+      document.querySelector('#feedback').textContent = right ? '答對了！精準加入檔案，提交內容會更乾淨。' : '再想一下：這個指令能只選擇 index.html 嗎？';
+    }));
+    const observer = new IntersectionObserver(entries => entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('show'); }), { threshold: .12 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
