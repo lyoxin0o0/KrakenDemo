@@ -29,7 +29,7 @@
     .hero { min-height: 650px; display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; gap: 70px; padding: 65px 0 100px; }
     .eyebrow { display: inline-flex; gap: 9px; align-items: center; padding: 6px 12px; border: 1px solid var(--line); border-radius: 99px; font-size: 13px; font-weight: 700; color: var(--green); background: rgba(255,255,255,.4); }
     .dot { width: 7px; height: 7px; background: var(--lime); border-radius: 50%; box-shadow: 0 0 0 4px rgba(185,231,105,.22); }
-    h1 { margin: 22px 0; font-size: clamp(52px, 7vw, 92px); line-height: .98; letter-spacing: -.065em; font-weight: 900; }
+    h1 { margin: 22px 0; font-size: clamp(38px, 5vw, 72px); line-height: 1.08; letter-spacing: -.065em; font-weight: 900; white-space: nowrap; }
     h1 em { color: var(--orange); font-style: normal; position: relative; }
     .lead { max-width: 560px; font-size: 18px; color: var(--muted); }
     .actions { display: flex; align-items: center; gap: 14px; margin-top: 34px; }
@@ -56,6 +56,12 @@
     .concept .num { font: 500 12px "DM Mono"; color: var(--orange); }
     .concept h3 { margin: 36px 0 8px; font-size: 22px; }
     .concept p { margin: 0; color: var(--muted); font-size: 15px; }
+    .intro-box { margin-top: 22px; display: grid; grid-template-columns: 1.1fr .9fr; gap: 18px; }
+    .intro-copy, .compare { padding: 30px; border-radius: 18px; border: 1px solid var(--line); background: var(--card); }
+    .intro-copy h3, .compare h3 { margin: 0 0 10px; font-size: 22px; }
+    .intro-copy p, .compare p { margin: 0; color: var(--muted); }
+    .compare { background: #eaf2dc; }
+    .compare strong { color: var(--green); }
 
     .workflow-section { background: var(--green); color: white; }
     .workflow-section .kicker { color: var(--lime); } .workflow-section .section-head p { color: #bad0c5; }
@@ -88,6 +94,11 @@
     .option { width: 100%; margin: 6px 0; padding: 12px 14px; border: 1px solid var(--line); border-radius: 9px; background: white; text-align: left; cursor: pointer; }
     .option:hover { border-color: var(--green); } .option.correct { background: #e8f7d1; border-color: #7cad36; } .option.wrong { background: #ffe6df; border-color: var(--orange); }
     #feedback { min-height: 28px; margin: 10px 0 0; font-weight: 700; font-size: 14px; }
+    .starter-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .starter-card { padding: 27px; border: 1px solid var(--line); border-radius: 18px; background: var(--card); }
+    .starter-card h3 { margin: 0 0 8px; font-size: 20px; }
+    .starter-card p { margin: 0; color: var(--muted); font-size: 15px; }
+    .starter-card .tag { display: inline-block; margin-bottom: 18px; color: var(--orange); font: 500 12px "DM Mono"; }
 
     footer { padding: 36px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
     footer .wrap { display: flex; justify-content: space-between; }
@@ -98,9 +109,10 @@
       .section-head { display: block; } .section-head p { margin-top: 16px; } .flow { grid-template-columns: 1fr 1fr; }
       .flow-item:nth-child(2) { border-right: 1px solid rgba(255,255,255,.18); }
       .commands { grid-template-columns: 1fr; } .tabs { border-right: 0; display: flex; overflow: auto; } .tab { white-space: nowrap; width: auto; }
-      .branch-demo { grid-template-columns: 1fr; }
+      .branch-demo, .intro-box { grid-template-columns: 1fr; }
     }
-    @media (max-width: 500px) { .wrap { width: min(100% - 26px, 1120px); } .flow { grid-template-columns: 1fr; } .flow-item { border-right: 1px solid rgba(255,255,255,.18); } h1 { font-size: 50px; } .command-row { display: block; } .command-row span { display: block; text-align: left; margin-top: 8px; } }
+    @media (max-width: 600px) { h1 { font-size: clamp(28px, 9.2vw, 44px); letter-spacing: -.07em; } .starter-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 500px) { .wrap { width: min(100% - 26px, 1120px); } .flow { grid-template-columns: 1fr; } .flow-item { border-right: 1px solid rgba(255,255,255,.18); } .command-row { display: block; } .command-row span { display: block; text-align: left; margin-top: 8px; } }
   </style>
 </head>
 <body>
@@ -116,7 +128,7 @@
     <div class="hero wrap">
       <div>
         <span class="eyebrow"><span class="dot"></span> 給開發新手的版本控制指南</span>
-        <h1>讓每次修改<br>都有<em>跡</em>可循。</h1>
+        <h1>讓每次修改都有<em>跡</em>可循。</h1>
         <p class="lead">Git 就像程式碼的時光機。它記錄每一次變更，讓你放心嘗試、隨時復原，也能與團隊流暢協作。</p>
         <div class="actions"><a class="btn btn-primary" href="#concept">開始學習 ↓</a><a class="btn btn-ghost" href="#commands">速查指令</a></div>
       </div>
@@ -144,6 +156,10 @@ On branch main
           <article class="concept reveal"><span class="num">01 — EDIT</span><h3>工作目錄</h3><p>你實際編輯檔案的地方。新增、修改或刪除的內容，都先發生在這裡。</p></article>
           <article class="concept reveal"><span class="num">02 — STAGE</span><h3>暫存區</h3><p>用 <code>git add</code> 挑選這次要記錄的變更，像把商品放進購物車。</p></article>
           <article class="concept reveal"><span class="num">03 — COMMIT</span><h3>儲存庫</h3><p>用 <code>git commit</code> 正式保存快照，並留下清楚的修改說明。</p></article>
+        </div>
+        <div class="intro-box reveal">
+          <article class="intro-copy"><h3>Git 到底是什麼？</h3><p>Git 是一套「分散式版本控制系統」。它會在你的電腦中保存專案的修改歷史，讓你知道誰在什麼時候改了哪些內容。即使沒有網路也能提交版本、建立分支和查看紀錄；需要協作時，再把成果同步到遠端平台。</p></article>
+          <article class="compare"><h3>Git 不等於 GitHub</h3><p><strong>Git</strong> 是管理版本的工具；<strong>GitHub</strong>、GitLab 等則是存放 Git 專案與團隊協作的網路平台。可以把 Git 想成相機，GitHub 則像存放與分享照片的雲端相簿。</p></article>
         </div>
       </div>
     </section>
@@ -178,6 +194,18 @@ On branch main
         <div class="branch-demo">
           <article class="branch-card reveal"><h3>分支怎麼運作？</h3><p style="color:var(--muted)">從 main 岔出 feature，完成後再合併回來。</p><div class="branch-visual"><div class="branch-line"><span class="branch-label">main</span><i class="commit"></i><i class="commit"></i><i class="commit"></i></div><div class="branch-line feature"><span class="branch-label">feature</span><span style="width:42px"></span><i class="commit"></i><i class="commit"></i></div></div><p><code>git switch -c feature/login</code></p></article>
           <article class="quiz reveal"><h3>快速測驗</h3><p>你修改了 3 個檔案，但這次只想提交 <code>index.html</code>，該用哪個指令？</p><button class="option" data-correct="false">git add .</button><button class="option" data-correct="true">git add index.html</button><button class="option" data-correct="false">git commit index.html</button><p id="feedback" aria-live="polite"></p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="starter">
+      <div class="wrap">
+        <div class="section-head reveal"><div><span class="kicker">05 / Beginner Notes</span><h2>新手上路注意事項</h2></div><p>掌握這些小習慣，可以讓版本紀錄更清楚，也能減少團隊協作時的衝突。</p></div>
+        <div class="starter-grid">
+          <article class="starter-card reveal"><span class="tag">COMMIT MESSAGE</span><h3>寫清楚「做了什麼」</h3><p>避免只寫 update 或 fix。推薦使用「新增登入頁面」、「修正手機版選單」這類能快速理解內容的訊息。</p></article>
+          <article class="starter-card reveal"><span class="tag">SMALL STEPS</span><h3>小步提交，一次一件事</h3><p>不要累積大量修改才提交。功能、錯誤修正與樣式調整分開記錄，未來查看或復原會容易許多。</p></article>
+          <article class="starter-card reveal"><span class="tag">PULL FIRST</span><h3>開工前先同步</h3><p>多人共同開發時，先用 <code>git pull</code> 取得最新版本，再開始修改，可以降低合併衝突的機會。</p></article>
+          <article class="starter-card reveal"><span class="tag">IGNORE FILES</span><h3>別提交敏感或多餘檔案</h3><p>使用 <code>.gitignore</code> 排除密碼、環境設定、暫存檔和套件目錄。密碼即使刪除，也可能留在 Git 歷史中。</p></article>
         </div>
       </div>
     </section>
