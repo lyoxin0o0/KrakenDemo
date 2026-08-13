@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="星巴克四季甜點可愛風格概念展示頁">
+  <title>Starbucks Sweet Seasons｜四季甜點散步</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap');
+    :root { --green:#076b50; --deep:#16483b; --cream:#fffaf0; --ink:#3f443f; --pink:#ff9caf; --line:#e6dfd2; --white:#fffefb; --shadow:0 14px 35px rgba(64,74,60,.11); }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; color:var(--ink); background:var(--cream); font-family:"Noto Sans TC",sans-serif; overflow-x:hidden; }
+    button { font:inherit; }
+    a { color:inherit; text-decoration:none; }
+    .wrap { width:min(1120px,calc(100% - 36px)); margin:auto; }
+    .sprinkle { position:fixed; pointer-events:none; z-index:-1; opacity:.5; font-size:22px; }
+    .s1 { top:14%;left:3%;transform:rotate(-20deg) } .s2 { top:48%;right:3% } .s3 { top:78%;left:5% }
+    nav { height:78px; display:flex; align-items:center; justify-content:space-between; }
+    .brand { display:flex;align-items:center;gap:11px;color:var(--deep);font:900 19px "Nunito",sans-serif; }
+    .brand-mark { width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--green);color:#fff;border:4px solid #cde3d5;font-size:21px; }
+    .nav-note { padding:7px 13px;border-radius:99px;background:#e5f1e8;color:var(--green);font-size:12px;font-weight:700; }
+    .hero { position:relative; min-height:600px;display:grid;grid-template-columns:1fr .95fr;gap:50px;align-items:center;padding:55px 0 95px; }
+    .eyebrow { display:inline-flex;align-items:center;gap:8px;color:var(--green);font:800 13px "Nunito";letter-spacing:.1em;text-transform:uppercase; }
+    .eyebrow:before { content:"";width:28px;height:3px;border-radius:3px;background:var(--pink); }
+    h1 { margin:16px 0 20px;color:var(--deep);font-size:clamp(48px,7vw,82px);line-height:1.02;letter-spacing:-.055em;font-weight:900; }
+    h1 span { color:var(--pink);position:relative;display:inline-block; }
+    h1 span:after { content:"";position:absolute;left:5%;right:0;bottom:-4px;height:9px;border-radius:50%;background:#ffd8df;z-index:-1;transform:rotate(-2deg); }
+    .lead { max-width:570px;color:#6b716b;font-size:17px;line-height:1.9; }
+    .hero-btn { display:inline-block;margin-top:24px;padding:13px 22px;border-radius:13px;background:var(--green);color:white;font-weight:700;box-shadow:0 8px 0 #c6ddcc;transition:.2s; }
+    .hero-btn:hover { transform:translateY(-3px);box-shadow:0 11px 0 #c6ddcc; }
+    .hero-art { position:relative;height:410px;display:grid;place-items:center; }
+    .blob { position:absolute;width:370px;height:350px;border-radius:42% 58% 55% 45% / 48% 39% 61% 52%;background:#d8ecd7;animation:blob 8s ease-in-out infinite; }
+    @keyframes blob { 50% { border-radius:58% 42% 38% 62% / 45% 55% 45% 55%;transform:rotate(4deg) } }
+    .plate { position:relative;width:310px;height:118px;border-radius:50%;background:#fff;box-shadow:0 16px 0 #d7cfbd,0 28px 35px rgba(80,87,69,.13);margin-top:170px; }
+    .cake { position:absolute;left:72px;bottom:62px;width:165px;height:134px;background:linear-gradient(#fbd4c7 0 24%,#fff5dd 24% 37%,#f6b9b4 37% 62%,#fff5dd 62% 75%,#eaa39e 75%);clip-path:polygon(8% 0,88% 7%,100% 100%,0 100%);border-radius:14px 14px 4px 4px;filter:drop-shadow(8px 10px 6px rgba(82,65,60,.12)); }
+    .cream { position:absolute;left:69px;bottom:184px;width:160px;height:42px;border-radius:50% 50% 35% 35%;background:#fff8e8;transform:rotate(2deg); }
+    .berry { position:absolute;left:137px;bottom:218px;width:36px;height:28px;background:#ed5e71;border-radius:50% 45% 50% 45%;transform:rotate(-12deg);box-shadow:18px 6px 0 #ff8291; }
+    .leaf { position:absolute;left:157px;bottom:245px;width:21px;height:12px;border-radius:100% 0;background:#3d9d61;transform:rotate(-25deg); }
+    .float-label { position:absolute;padding:9px 14px;background:white;border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);font-size:13px;font-weight:700; }
+    .fl1 { top:65px;right:5px;transform:rotate(5deg) } .fl2 { left:0;bottom:65px;transform:rotate(-5deg) }
+
+    .menu-section { padding:90px 0; }
+    .section-head { text-align:center;max-width:650px;margin:0 auto 34px; }
+    .mini { color:var(--pink);font:900 13px "Nunito";letter-spacing:.12em;text-transform:uppercase; }
+    h2 { margin:8px 0 12px;color:var(--deep);font-size:clamp(34px,5vw,52px);letter-spacing:-.04em; }
+    .section-head p { margin:0;color:#777d76;line-height:1.8; }
+    .season-tabs { display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:32px 0 40px; }
+    .season-tab { border:1px solid var(--line);background:white;border-radius:99px;padding:10px 18px;cursor:pointer;color:#666;font-weight:700;transition:.2s; }
+    .season-tab:hover { transform:translateY(-2px); }
+    .season-tab.active { background:var(--green);color:white;border-color:var(--green);box-shadow:0 7px 0 #cfe1d2; }
+    .dessert-grid { display:grid;grid-template-columns:repeat(3,1fr);gap:22px; }
+    .dessert { --season:#ffc1cb; background:var(--white);border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:0 7px 0 rgba(216,210,196,.55);transition:.3s; }
+    .dessert:hover { transform:translateY(-7px) rotate(-.3deg);box-shadow:var(--shadow); }
+    .dessert[hidden] { display:none; }
+    .dessert-art { position:relative;height:220px;display:grid;place-items:center;background:color-mix(in srgb,var(--season) 35%,white);overflow:hidden; }
+    .dessert-art:before,.dessert-art:after { content:"";position:absolute;width:85px;height:85px;border:3px dashed rgba(255,255,255,.6);border-radius:50%;left:-30px;top:-20px; }
+    .dessert-art:after { left:auto;top:auto;right:-25px;bottom:-25px; }
+    .dessert-emoji { font-size:102px;filter:drop-shadow(0 12px 7px rgba(58,52,46,.14));transition:.25s; }
+    .dessert:hover .dessert-emoji { transform:scale(1.08) rotate(3deg); }
+    .season-badge { position:absolute;left:15px;top:15px;padding:5px 10px;border-radius:99px;background:rgba(255,255,255,.86);font-size:11px;font-weight:900;color:var(--deep); }
+    .heart { position:absolute;right:14px;top:13px;width:34px;height:34px;border:0;border-radius:50%;background:white;color:#bab5ae;cursor:pointer;font-size:17px;transition:.2s; }
+    .heart.liked { color:#f25f78;transform:scale(1.12); }
+    .dessert-body { padding:22px; }
+    .dessert-body h3 { margin:0 0 7px;color:var(--deep);font-size:20px; }
+    .dessert-body p { min-height:54px;margin:0 0 17px;color:#777d76;font-size:14px;line-height:1.8; }
+    .tags { display:flex;gap:7px;flex-wrap:wrap; }
+    .tag { padding:5px 9px;border-radius:7px;background:#f1eee5;color:#706a61;font-size:11px;font-weight:700; }
+    .spring { --season:#ffb7c3 }.summer { --season:#9de5de }.autumn { --season:#efbd73 }.winter { --season:#b6d6ed }
+
+    .story { padding:90px 0;background:#e5f1e8; }
+    .story-grid { display:grid;grid-template-columns:.8fr 1.2fr;gap:50px;align-items:center; }
+    .story-card { min-height:330px;padding:42px;border-radius:42% 58% 46% 54% / 52% 42% 58% 48%;background:var(--green);color:white;display:grid;place-items:center;text-align:center;box-shadow:18px 18px 0 #bfd7c4; }
+    .story-card span { display:block;font-size:70px; }.story-card strong { display:block;font-size:23px;margin-top:8px; }
+    .story-copy h2 { text-align:left; }.story-copy p { color:#667169;line-height:1.9; }
+    .pair-list { display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px; }
+    .pair { padding:14px;border-radius:14px;background:rgba(255,255,255,.7);font-size:13px;font-weight:700; }
+    footer { padding:32px 0;color:#7e837d;text-align:center;font-size:12px; }
+    .reveal { opacity:0;transform:translateY(18px);transition:.55s ease; }.reveal.show { opacity:1;transform:none; }
+    @media(max-width:850px){ .hero{grid-template-columns:1fr;padding-top:35px}.hero-art{height:390px}.dessert-grid{grid-template-columns:repeat(2,1fr)}.story-grid{grid-template-columns:1fr}.story-card{max-width:420px;margin:auto;width:100%} }
+    @media(max-width:570px){ .nav-note{display:none}.hero{gap:15px}.hero-art{transform:scale(.84);margin-inline:-30px}.dessert-grid{grid-template-columns:1fr}.pair-list{grid-template-columns:1fr}.menu-section,.story{padding:70px 0}h1{font-size:50px} }
+  </style>
+</head>
+<body>
+  <span class="sprinkle s1">✿</span><span class="sprinkle s2">✦</span><span class="sprinkle s3">♡</span>
+  <header class="wrap">
+    <nav><a class="brand" href="#top"><span class="brand-mark">☕</span><span>STARBUCKS<br>SWEET SEASONS</span></a><span class="nav-note">四季限定甜點圖鑑 ✿</span></nav>
+  </header>
+  <main id="top">
+    <section class="hero wrap">
+      <div><span class="eyebrow">A little sweet journey</span><h1>收藏四季的<br><span>甜甜時光</span></h1><p class="lead">春天的莓果、夏日的清爽果香、秋季的濃郁栗子，還有冬天溫暖的巧克力。跟著季節的腳步，遇見每一口剛剛好的幸福。</p><a class="hero-btn" href="#menu">看看本季甜點 ♡</a></div>
+      <div class="hero-art" aria-label="草莓鮮奶油蛋糕插畫"><div class="blob"></div><div class="plate"><div class="cake"></div><div class="cream"></div><div class="berry"></div><div class="leaf"></div></div><span class="float-label fl1">草莓香氣滿分 🍓</span><span class="float-label fl2">配一杯拿鐵剛剛好 ☕</span></div>
+    </section>
+
+    <section class="menu-section" id="menu">
+      <div class="wrap">
+        <div class="section-head reveal"><span class="mini">Seasonal Dessert Menu</span><h2>今天想吃哪個季節？</h2><p>每一季都有專屬的色彩與味道。點選季節標籤，展開你的甜點散步。</p></div>
+        <div class="season-tabs reveal" role="tablist"><button class="season-tab active" data-season="all">全部季節</button><button class="season-tab" data-season="spring">🌸 春日</button><button class="season-tab" data-season="summer">🌿 夏日</button><button class="season-tab" data-season="autumn">🍂 秋日</button><button class="season-tab" data-season="winter">❄️ 冬日</button></div>
+        <div class="dessert-grid">
+          <article class="dessert spring reveal" data-season="spring"><div class="dessert-art"><span class="season-badge">SPRING 春</span><button class="heart" aria-label="收藏草莓蛋糕">♥</button><span class="dessert-emoji">🍰</span></div><div class="dessert-body"><h3>櫻花草莓鮮奶油蛋糕</h3><p>柔軟蛋糕夾入莓果醬與輕盈鮮奶油，像春日花瓣般粉嫩。</p><div class="tags"><span class="tag">酸甜莓果</span><span class="tag">輕盈奶香</span></div></div></article>
+          <article class="dessert spring reveal" data-season="spring"><div class="dessert-art"><span class="season-badge">SPRING 春</span><button class="heart" aria-label="收藏抹茶捲">♥</button><span class="dessert-emoji">🍵</span></div><div class="dessert-body"><h3>春芽抹茶紅豆捲</h3><p>茶香蛋糕捲起綿密紅豆奶霜，尾韻帶著舒服的微苦茶香。</p><div class="tags"><span class="tag">抹茶清香</span><span class="tag">紅豆奶霜</span></div></div></article>
+          <article class="dessert summer reveal" data-season="summer"><div class="dessert-art"><span class="season-badge">SUMMER 夏</span><button class="heart" aria-label="收藏檸檬塔">♥</button><span class="dessert-emoji">🥧</span></div><div class="dessert-body"><h3>陽光蜂蜜檸檬塔</h3><p>酥香塔皮盛著明亮檸檬餡，以蜂蜜柔化酸度，清爽不膩口。</p><div class="tags"><span class="tag">清新檸檬</span><span class="tag">酥脆塔皮</span></div></div></article>
+          <article class="dessert summer reveal" data-season="summer"><div class="dessert-art"><span class="season-badge">SUMMER 夏</span><button class="heart" aria-label="收藏芒果布丁">♥</button><span class="dessert-emoji">🍮</span></div><div class="dessert-body"><h3>盛夏芒果奶香布丁</h3><p>滑嫩布丁搭配金黃芒果果肉，每一匙都是熱帶水果的香甜。</p><div class="tags"><span class="tag">愛文芒果</span><span class="tag">滑嫩口感</span></div></div></article>
+          <article class="dessert autumn reveal" data-season="autumn"><div class="dessert-art"><span class="season-badge">AUTUMN 秋</span><button class="heart" aria-label="收藏栗子蒙布朗">♥</button><span class="dessert-emoji">🧁</span></div><div class="dessert-body"><h3>焦糖栗子蒙布朗</h3><p>細緻栗子泥疊上焦糖奶霜，濃郁堅果氣息包裹秋日暖意。</p><div class="tags"><span class="tag">濃郁栗香</span><span class="tag">焦糖奶霜</span></div></div></article>
+          <article class="dessert autumn reveal" data-season="autumn"><div class="dessert-art"><span class="season-badge">AUTUMN 秋</span><button class="heart" aria-label="收藏南瓜司康">♥</button><span class="dessert-emoji">🥐</span></div><div class="dessert-body"><h3>楓糖南瓜香料司康</h3><p>南瓜揉進鬆香麵糰，肉桂與楓糖香氣特別適合暖暖咖啡。</p><div class="tags"><span class="tag">溫暖香料</span><span class="tag">楓糖甜香</span></div></div></article>
+          <article class="dessert winter reveal" data-season="winter"><div class="dessert-art"><span class="season-badge">WINTER 冬</span><button class="heart" aria-label="收藏巧克力蛋糕">♥</button><span class="dessert-emoji">🍫</span></div><div class="dessert-body"><h3>雪夜黑巧克力蛋糕</h3><p>深焙可可蛋糕覆上柔滑甘納許，成熟微苦中藏著濃厚甜蜜。</p><div class="tags"><span class="tag">濃醇可可</span><span class="tag">微苦大人味</span></div></div></article>
+          <article class="dessert winter reveal" data-season="winter"><div class="dessert-art"><span class="season-badge">WINTER 冬</span><button class="heart" aria-label="收藏蘋果派">♥</button><span class="dessert-emoji">🥧</span></div><div class="dessert-body"><h3>肉桂蘋果暖心派</h3><p>焦糖蘋果與肉桂藏進酥香派皮，加熱後香氣更加迷人。</p><div class="tags"><span class="tag">焦糖蘋果</span><span class="tag">暖心肉桂</span></div></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="story">
+      <div class="wrap story-grid reveal"><div class="story-card"><div><span>☕ + 🍰</span><strong>好咖啡，也要有好甜點</strong></div></div><div class="story-copy"><span class="mini">Perfect Pairing</span><h2>甜點的最佳搭檔</h2><p>清爽果香適合搭配美式咖啡，奶油與堅果類甜點則能和拿鐵相互襯托；濃郁巧克力配上帶有烘焙香氣的咖啡，會讓可可風味更有層次。</p><div class="pair-list"><div class="pair">🍓 莓果甜點 × 美式咖啡</div><div class="pair">🌰 栗子甜點 × 經典拿鐵</div><div class="pair">🍋 柑橘甜點 × 冷萃咖啡</div><div class="pair">🍫 巧克力 × 摩卡咖啡</div></div></div></div>
+    </section>
+  </main>
+  <footer><div class="wrap">本頁為季節甜點 UI 概念展示，品項名稱與內容為設計示意，非官方即時菜單。</div></footer>
+  <script>
+    const tabs=document.querySelectorAll('.season-tab'),cards=document.querySelectorAll('.dessert');
+    tabs.forEach(tab=>tab.addEventListener('click',()=>{tabs.forEach(t=>t.classList.remove('active'));tab.classList.add('active');const season=tab.dataset.season;cards.forEach(card=>card.hidden=season!=='all'&&card.dataset.season!==season);}));
+    document.querySelectorAll('.heart').forEach(btn=>btn.addEventListener('click',()=>{btn.classList.toggle('liked');btn.setAttribute('aria-pressed',btn.classList.contains('liked'));}));
+    const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting)entry.target.classList.add('show')}),{threshold:.1});
+    document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+  </script>
+</body>
+</html>
