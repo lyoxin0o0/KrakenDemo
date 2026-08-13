@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="星巴克四季甜點可愛風格概念展示頁">
+  <title>Starbucks Sweet Seasons｜四季甜點散步</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap');
+    :root { --green:#076b50; --deep:#16483b; --cream:#fffaf0; --ink:#3f443f; --pink:#ff9caf; --line:#e6dfd2; --white:#fffefb; --shadow:0 14px 35px rgba(64,74,60,.11); }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; color:var(--ink); background:var(--cream); font-family:"Noto Sans TC",sans-serif; overflow-x:hidden; }
+    button { font:inherit; }
+    a { color:inherit; text-decoration:none; }
+    .wrap { width:min(1120px,calc(100% - 36px)); margin:auto; }
+    .sprinkle { position:fixed; pointer-events:none; z-index:-1; opacity:.5; font-size:22px; }
+    .s1 { top:14%;left:3%;transform:rotate(-20deg) } .s2 { top:48%;right:3% } .s3 { top:78%;left:5% }
+    nav { height:78px; display:flex; align-items:center; justify-content:space-between; }
+    .brand { display:flex;align-items:center;gap:11px;color:var(--deep);font:900 19px "Nunito",sans-serif; }
+    .brand-mark { width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--green);color:#fff;border:4px solid #cde3d5;font-size:21px; }
+    .nav-note { padding:7px 13px;border-radius:99px;background:#e5f1e8;color:var(--green);font-size:12px;font-weight:700; }
+    .hero { position:relative; min-height:600px;display:grid;grid-template-columns:1fr .95fr;gap:50px;align-items:center;padding:55px 0 95px; }
+    .eyebrow { display:inline-flex;align-items:center;gap:8px;color:var(--green);font:800 13px "Nunito";letter-spacing:.1em;text-transform:uppercase; }
+    .eyebrow:before { content:"";width:28px;height:3px;border-radius:3px;background:var(--pink); }
+    h1 { margin:16px 0 20px;color:var(--deep);font-size:clamp(48px,7vw,82px);line-height:1.02;letter-spacing:-.055em;font-weight:900; }
+    h1 span { color:var(--pink);position:relative;display:inline-block; }
+    h1 span:after { content:"";position:absolute;left:5%;right:0;bottom:-4px;height:9px;border-radius:50%;background:#ffd8df;z-index:-1;transform:rotate(-2deg); }
+    .lead { max-width:570px;color:#6b716b;font-size:17px;line-height:1.9; }
+    .hero-btn { display:inline-block;margin-top:24px;padding:13px 22px;border-radius:13px;background:var(--green);color:white;font-weight:700;box-shadow:0 8px 0 #c6ddcc;transition:.2s; }
+    .hero-btn:hover { transform:translateY(-3px);box-shadow:0 11px 0 #c6ddcc; }
+    .hero-art { position:relative;height:410px;display:grid;place-items:center; }
+    .blob { position:absolute;width:370px;height:350px;border-radius:42% 58% 55% 45% / 48% 39% 61% 52%;background:#d8ecd7;animation:blob 8s ease-in-out infinite; }
+    @keyframes blob { 50% { border-radius:58% 42% 38% 62% / 45% 55% 45% 55%;transform:rotate(4deg) } }
+    .plate { position:relative;width:310px;height:118px;border-radius:50%;background:#fff;box-shadow:0 16px 0 #d7cfbd,0 28px 35px rgba(80,87,69,.13);margin-top:170px; }
+    .cake { position:absolute;left:72px;bottom:62px;width:165px;height:134px;background:linear-gradient(#fbd4c7 0 24%,#fff5dd 24% 37%,#f6b9b4 37% 62%,#fff5dd 62% 75%,#eaa39e 75%);clip-path:polygon(8% 0,88% 7%,100% 100%,0 100%);border-radius:14px 14px 4px 4px;filter:drop-shadow(8px 10px 6px rgba(82,65,60,.12)); }
+    .cream { position:absolute;left:69px;bottom:184px;width:160px;height:42px;border-radius:50% 50% 35% 35%;background:#fff8e8;transform:rotate(2deg); }
+    .berry { position:absolute;left:137px;bottom:218px;width:36px;height:28px;background:#ed5e71;border-radius:50% 45% 50% 45%;transform:rotate(-12deg);box-shadow:18px 6px 0 #ff8291; }
+    .leaf { position:absolute;left:157px;bottom:245px;width:21px;height:12px;border-radius:100% 0;background:#3d9d61;transform:rotate(-25deg); }
+    .float-label { position:absolute;padding:9px 14px;background:white;border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);font-size:13px;font-weight:700; }
+    .fl1 { top:65px;right:5px;transform:rotate(5deg) } .fl2 { left:0;bottom:65px;transform:rotate(-5deg) }
+
+    .menu-section { padding:90px 0; }
+    .section-head { text-align:center;max-width:650px;margin:0 auto 34px; }
+    .mini { color:var(--pink);font:900 13px "Nunito";letter-spacing:.12em;text-transform:uppercase; }
+    h2 { margin:8px 0 12px;color:var(--deep);font-size:clamp(34px,5vw,52px);letter-spacing:-.04em; }
+    .section-head p { margin:0;color:#777d76;line-height:1.8; }
+    .season-tabs { display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:32px 0 40px; }
+    .season-tab { border:1px solid var(--line);background:white;border-radius:99px;padding:10px 18px;cursor:pointer;color:#666;font-weight:700;transition:.2s; }
+    .season-tab:hover { transform:translateY(-2px); }
+    .season-tab.active { background:var(--green);color:white;border-color:var(--green);box-shadow:0 7px 0 #cfe1d2; }
+    .dessert-grid { display:grid;grid-template-columns:repeat(3,1fr);gap:22px; }
+    .dessert { --season:#ffc1cb; background:var(--white);border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:0 7px 0 rgba(216,210,196,.55);transition:.3s; }
+    .dessert:hover { transform:translateY(-7px) rotate(-.3deg);box-shadow:var(--shadow); }
+    .dessert[hidden] { display:none; }
+    .dessert-art { position:relative;height:220px;display:grid;place-items:center;background:color-mix(in srgb,var(--season) 35%,white);overflow:hidden; }
+    .dessert-art:before,.dessert-art:after { content:"";position:absolute;width:85px;height:85px;border:3px dashed rgba(255,255,255,.6);border-radius:50%;left:-30px;top:-20px; }
+    .dessert-art:after { left:auto;top:auto;right:-25px;bottom:-25px; }
+    .dessert-emoji { font-size:102px;filter:drop-shadow(0 12px 7px rgba(58,52,46,.14));transition:.25s; }
+    .dessert:hover .dessert-emoji { transform:scale(1.08) rotate(3deg); }
+    .season-badge { position:absolute;left:15px;top:15px;padding:5px 10px;border-radius:99px;background:rgba(255,255,255,.86);font-size:11px;font-weight:900;color:var(--deep); }
+    .heart { position:absolute;right:14px;top:13px;width:34px;height:34px;border:0;border-radius:50%;background:white;color:#bab5ae;cursor:pointer;font-size:17px;transition:.2s; }
+    .heart.liked { color:#f25f78;transform:scale(1.12); }
+    .dessert-body { padding:22px; }
+    .dessert-body h3 { margin:0 0 7px;color:var(--deep);font-size:20px; }
+    .dessert-body p { min-height:54px;margin:0 0 17px;color:#777d76;font-size:14px;line-height:1.8; }
+    .tags { display:flex;gap:7px;flex-wrap:wrap; }
+    .tag { padding:5px 9px;border-radius:7px;background:#f1eee5;color:#706a61;font-size:11px;font-weight:700; }
+    .spring,.fruit { --season:#ffb7c3 }.summer { --season:#9de5de }.autumn,.baked { --season:#efbd73 }.winter,.rich { --season:#b6d6ed }
+
+    .story { padding:90px 0;background:#e5f1e8; }
+    .story-grid { display:grid;grid-template-columns:.8fr 1.2fr;gap:50px;align-items:center; }
+    .story-card { min-height:330px;padding:42px;border-radius:42% 58% 46% 54% / 52% 42% 58% 48%;background:var(--green);color:white;display:grid;place-items:center;text-align:center;box-shadow:18px 18px 0 #bfd7c4; }
+    .story-card span { display:block;font-size:70px; }.story-card strong { display:block;font-size:23px;margin-top:8px; }
+    .story-copy h2 { text-align:left; }.story-copy p { color:#667169;line-height:1.9; }
+    .pair-list { display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px; }
+    .pair { padding:14px;border-radius:14px;background:rgba(255,255,255,.7);font-size:13px;font-weight:700; }
+    footer { padding:32px 0;color:#7e837d;text-align:center;font-size:12px; }
+    .reveal { opacity:0;transform:translateY(18px);transition:.55s ease; }.reveal.show { opacity:1;transform:none; }
+    @media(max-width:850px){ .hero{grid-template-columns:1fr;padding-top:35px}.hero-art{height:390px}.dessert-grid{grid-template-columns:repeat(2,1fr)}.story-grid{grid-template-columns:1fr}.story-card{max-width:420px;margin:auto;width:100%} }
+    @media(max-width:570px){ .nav-note{display:none}.hero{gap:15px}.hero-art{transform:scale(.84);margin-inline:-30px}.dessert-grid{grid-template-columns:1fr}.pair-list{grid-template-columns:1fr}.menu-section,.story{padding:70px 0}h1{font-size:50px} }
+  </style>
+</head>
+<body>
+  <span class="sprinkle s1">✿</span><span class="sprinkle s2">✦</span><span class="sprinkle s3">♡</span>
+  <header class="wrap">
+    <nav><a class="brand" href="#top"><span class="brand-mark">☕</span><span>STARBUCKS<br>SWEET SEASONS</span></a><span class="nav-note">四季限定甜點圖鑑 ✿</span></nav>
+  </header>
+  <main id="top">
+    <section class="hero wrap">
+      <div><span class="eyebrow">A little sweet journey</span><h1>收藏四季的<br><span>甜甜時光</span></h1><p class="lead">春天的莓果、夏日的清爽果香、秋季的濃郁栗子，還有冬天溫暖的巧克力。跟著季節的腳步，遇見每一口剛剛好的幸福。</p><a class="hero-btn" href="#menu">看看本季甜點 ♡</a></div>
+      <div class="hero-art" aria-label="草莓鮮奶油蛋糕插畫"><div class="blob"></div><div class="plate"><div class="cake"></div><div class="cream"></div><div class="berry"></div><div class="leaf"></div></div><span class="float-label fl1">草莓香氣滿分 🍓</span><span class="float-label fl2">配一杯拿鐵剛剛好 ☕</span></div>
+    </section>
+
+    <section class="menu-section" id="menu">
+      <div class="wrap">
+        <div class="section-head reveal"><span class="mini">All Dessert Menu</span><h2>甜點全品項一次收藏</h2><p>收錄星巴克台灣官網「蛋糕點心」目前公開的 24 項商品。點選分類，快速找到今天想吃的味道。</p></div>
+        <div class="season-tabs reveal" role="tablist"><button class="season-tab active" data-season="all">全部 24 項</button><button class="season-tab" data-season="fruit">🍋 果香茶韻</button><button class="season-tab" data-season="rich">🍫 乳酪濃香</button><button class="season-tab" data-season="baked">🥐 烘焙點心</button></div>
+        <div class="dessert-grid">
+          <article class="dessert fruit reveal" data-season="fruit"><div class="dessert-art"><span class="season-badge">清爽甜點</span><button class="heart" aria-label="收藏原味布丁">♥</button><span class="dessert-emoji">🍮</span></div><div class="dessert-body"><h3>原味布丁</h3><p>滑嫩細緻的經典奶香布丁，簡單而療癒。</p><div class="tags"><span class="tag">Classic Pudding</span><span class="tag">奶香</span></div></div></article>
+          <article class="dessert fruit reveal" data-season="fruit"><div class="dessert-art"><span class="season-badge">果香蛋糕</span><button class="heart" aria-label="收藏蜜香蘋果蛋糕">♥</button><span class="dessert-emoji">🍎</span></div><div class="dessert-body"><h3>蜜香蘋果蛋糕</h3><p>蘋果果香與蜂蜜般甜香交織的柔軟蛋糕。</p><div class="tags"><span class="tag">Honey Apple Cake</span><span class="tag">蘋果</span></div></div></article>
+          <article class="dessert fruit reveal" data-season="fruit"><div class="dessert-art"><span class="season-badge">茶香蛋糕</span><button class="heart" aria-label="收藏伯爵慕斯蛋糕">♥</button><span class="dessert-emoji">🍰</span></div><div class="dessert-body"><h3>伯爵慕斯蛋糕</h3><p>柔滑慕斯揉入優雅伯爵茶香，清新細緻。</p><div class="tags"><span class="tag">Earl Grey Mousse</span><span class="tag">伯爵茶</span></div></div></article>
+          <article class="dessert fruit reveal" data-season="fruit"><div class="dessert-art"><span class="season-badge">果香塔點</span><button class="heart" aria-label="收藏經典檸檬塔">♥</button><span class="dessert-emoji">🥧</span></div><div class="dessert-body"><h3>經典檸檬塔</h3><p>明亮檸檬酸香搭配酥脆塔皮，清爽不膩。</p><div class="tags"><span class="tag">Classic Lemon Tart</span><span class="tag">檸檬</span></div></div></article>
+          <article class="dessert baked reveal" data-season="baked"><div class="dessert-art"><span class="season-badge">法式點心</span><button class="heart" aria-label="收藏經典可麗露">♥</button><span class="dessert-emoji">🧁</span></div><div class="dessert-body"><h3>經典可麗露</h3><p>焦香外殼包裹濕潤內心，小巧卻富有層次。</p><div class="tags"><span class="tag">Classic Canelé</span><span class="tag">焦香</span></div></div></article>
+          <article class="dessert fruit reveal" data-season="fruit"><div class="dessert-art"><span class="season-badge">果香蛋糕</span><button class="heart" aria-label="收藏芒果生乳捲">♥</button><span class="dessert-emoji">🥭</span></div><div class="dessert-body"><h3>芒果生乳捲</h3><p>熱帶芒果香氣與輕柔生乳奶霜捲入蛋糕。</p><div class="tags"><span class="tag">Mango Cream Roll</span><span class="tag">芒果</span></div></div></article>
+          <article class="dessert rich reveal" data-season="rich"><div class="dessert-art"><span class="season-badge">濃香千層</span><button class="heart" aria-label="收藏黑芝麻可可千層薄餅">♥</button><span class="dessert-emoji">🍫</span></div><div class="dessert-body"><h3>黑芝麻可可千層薄餅</h3><p>黑芝麻堅果香融合可可，層層薄餅口感細緻。</p><div class="tags"><span class="tag">Mille Crêpes</span><span class="tag">芝麻可可</span></div></div></article>
+          <article class="dessert fruit reveal" data-season="fruit"><div class="dessert-art"><span class="season-badge">果香蛋糕</span><button class="heart" aria-label="收藏蘋果焦糖布蕾蛋糕">♥</button><span class="dessert-emoji">🍏</span></div><div class="dessert-body"><h3>蘋果焦糖布蕾蛋糕</h3><p>蘋果果香、焦糖甜韻與布蕾口感組成豐富層次。</p><div class="tags"><span class="tag">Apple Caramel</span><span class="tag">布蕾</span></div></div></article>
+          <article class="dessert fruit reveal" data-season="fruit"><div class="dessert-art"><span class="season-badge">茶香蛋糕</span><button class="heart" aria-label="收藏焙茶柚香戚風蛋糕">♥</button><span class="dessert-emoji">🍵</span></div><div class="dessert-body"><h3>焙茶柚香戚風蛋糕</h3><p>溫潤焙茶搭配柚子清香，戚風口感柔軟蓬鬆。</p><div class="tags"><span class="tag">Yuzu &amp; Hojicha</span><span class="tag">戚風</span></div></div></article>
+          <article class="dessert fruit reveal" data-season="fruit"><div class="dessert-art"><span class="season-badge">果香蛋糕</span><button class="heart" aria-label="收藏柚香蜂蜜波士頓派">♥</button><span class="dessert-emoji">🍯</span></div><div class="dessert-body"><h3>柚香蜂蜜波士頓派</h3><p>清新柚香遇上蜂蜜甜味，帶來輕盈柔和的口感。</p><div class="tags"><span class="tag">Yuzu Honey</span><span class="tag">波士頓派</span></div></div></article>
+          <article class="dessert baked reveal" data-season="baked"><div class="dessert-art"><span class="season-badge">茶香烘焙</span><button class="heart" aria-label="收藏伯爵柚香司康">♥</button><span class="dessert-emoji">🥐</span></div><div class="dessert-body"><h3>伯爵柚香司康</h3><p>司康揉入伯爵茶與柚香，適合搭配一杯熱咖啡。</p><div class="tags"><span class="tag">Earl Grey Yuzu</span><span class="tag">司康</span></div></div></article>
+          <article class="dessert rich reveal" data-season="rich"><div class="dessert-art"><span class="season-badge">莓果乳酪</span><button class="heart" aria-label="收藏草莓起司蛋糕">♥</button><span class="dessert-emoji">🍓</span></div><div class="dessert-body"><h3>草莓起司蛋糕</h3><p>草莓酸甜果香平衡乳酪的香濃與滑順。</p><div class="tags"><span class="tag">Strawberry Cheese</span><span class="tag">乳酪</span></div></div></article>
+          <article class="dessert baked reveal" data-season="baked"><div class="dessert-art"><span class="season-badge">巧克力烘焙</span><button class="heart" aria-label="收藏比利時巧克力棉花糖餅乾">♥</button><span class="dessert-emoji">🍪</span></div><div class="dessert-body"><h3>比利時巧克力棉花糖餅乾</h3><p>巧克力的濃香搭配棉花糖柔軟甜蜜口感。</p><div class="tags"><span class="tag">Belgian Chocolate</span><span class="tag">餅乾</span></div></div></article>
+          <article class="dessert rich reveal" data-season="rich"><div class="dessert-art"><span class="season-badge">經典乳酪</span><button class="heart" aria-label="收藏巴斯克起司蛋糕">♥</button><span class="dessert-emoji">🧀</span></div><div class="dessert-body"><h3>巴斯克起司蛋糕</h3><p>表面焦香、中心濃郁滑順，是乳酪控的經典選擇。</p><div class="tags"><span class="tag">Basque Cheese Cake</span><span class="tag">焦香</span></div></div></article>
+          <article class="dessert rich reveal" data-season="rich"><div class="dessert-art"><span class="season-badge">咖啡巧克力</span><button class="heart" aria-label="收藏經典咖啡松露生巧克力蛋糕">♥</button><span class="dessert-emoji">☕</span></div><div class="dessert-body"><h3>經典咖啡松露生巧克力蛋糕</h3><p>咖啡烘焙香與松露生巧克力交織，風味深邃。</p><div class="tags"><span class="tag">Coffee Nama Truffle</span><span class="tag">巧克力</span></div></div></article>
+          <article class="dessert rich reveal" data-season="rich"><div class="dessert-art"><span class="season-badge">濃心巧克力</span><button class="heart" aria-label="收藏法式岩漿巧克力蛋糕">♥</button><span class="dessert-emoji">🍫</span></div><div class="dessert-body"><h3>法式岩漿巧克力蛋糕</h3><p>法式可可蛋糕藏著濃郁內餡，口感厚實迷人。</p><div class="tags"><span class="tag">Fondant au Chocolat</span><span class="tag">濃心</span></div></div></article>
+          <article class="dessert rich reveal" data-season="rich"><div class="dessert-art"><span class="season-badge">莓果巧克力</span><button class="heart" aria-label="收藏櫻桃黑森林蛋糕">♥</button><span class="dessert-emoji">🍒</span></div><div class="dessert-body"><h3>櫻桃黑森林蛋糕</h3><p>櫻桃果香為巧克力蛋糕添上酸甜與成熟風味。</p><div class="tags"><span class="tag">Black Forest Cake</span><span class="tag">櫻桃</span></div></div></article>
+          <article class="dessert baked reveal" data-season="baked"><div class="dessert-art"><span class="season-badge">堅果點心</span><button class="heart" aria-label="收藏開心果可麗露">♥</button><span class="dessert-emoji">🧁</span></div><div class="dessert-body"><h3>開心果可麗露</h3><p>經典可麗露加入開心果堅果香，外脆內柔。</p><div class="tags"><span class="tag">Pistachio Canelé</span><span class="tag">開心果</span></div></div></article>
+          <article class="dessert baked reveal" data-season="baked"><div class="dessert-art"><span class="season-badge">經典烘焙</span><button class="heart" aria-label="收藏比利時風格鬆餅">♥</button><span class="dessert-emoji">🧇</span></div><div class="dessert-body"><h3>比利時風格鬆餅</h3><p>帶有樸實麵粉與奶油香氣，口感紮實有嚼感。</p><div class="tags"><span class="tag">Belgian Waffle</span><span class="tag">鬆餅</span></div></div></article>
+          <article class="dessert rich reveal" data-season="rich"><div class="dessert-art"><span class="season-badge">輕乳蛋糕</span><button class="heart" aria-label="收藏馬斯卡邦輕乳蛋糕">♥</button><span class="dessert-emoji">🍰</span></div><div class="dessert-body"><h3>馬斯卡邦輕乳蛋糕</h3><p>馬斯卡邦乳酪帶來輕柔奶香與棉柔蛋糕口感。</p><div class="tags"><span class="tag">Mascarpone Cotton</span><span class="tag">輕乳酪</span></div></div></article>
+          <article class="dessert rich reveal" data-season="rich"><div class="dessert-art"><span class="season-badge">經典千層</span><button class="heart" aria-label="收藏經典法式千層薄餅">♥</button><span class="dessert-emoji">🥞</span></div><div class="dessert-body"><h3>經典法式千層薄餅</h3><p>薄餅與奶霜層層堆疊，細緻柔滑又富有層次。</p><div class="tags"><span class="tag">Classic Mille Crêpes</span><span class="tag">奶霜</span></div></div></article>
+          <article class="dessert baked reveal" data-season="baked"><div class="dessert-art"><span class="season-badge">經典烘焙</span><button class="heart" aria-label="收藏葡萄乾司康">♥</button><span class="dessert-emoji">🥐</span></div><div class="dessert-body"><h3>葡萄乾司康</h3><p>鬆香司康加入葡萄乾果甜，是咖啡的樸實搭檔。</p><div class="tags"><span class="tag">Raisin Scone</span><span class="tag">果乾</span></div></div></article>
+          <article class="dessert rich reveal" data-season="rich"><div class="dessert-art"><span class="season-badge">經典乳酪</span><button class="heart" aria-label="收藏經典起司蛋糕">♥</button><span class="dessert-emoji">🧀</span></div><div class="dessert-body"><h3>經典起司蛋糕</h3><p>濃郁奶油乳酪與酸奶打造綿密口感，底層餅乾增添層次。</p><div class="tags"><span class="tag">Classic Cheese Cake</span><span class="tag">綿密</span></div></div></article>
+          <article class="dessert baked reveal" data-season="baked"><div class="dessert-art"><span class="season-badge">堅果塔點</span><button class="heart" aria-label="收藏綜合堅果塔">♥</button><span class="dessert-emoji">🥜</span></div><div class="dessert-body"><h3>綜合堅果塔</h3><p>香脆塔皮承載多種堅果，帶來飽滿酥香口感。</p><div class="tags"><span class="tag">Homemade Nuts Tart</span><span class="tag">堅果</span></div></div></article>
+        </div>
+        <p style="text-align:center;color:#7e837d;font-size:13px;margin-top:30px">商品為每日限量供應，實際品項依門市現貨為準。<a href="https://www.starbucks.com.tw/products/food/view.jspx?catId=75" target="_blank" rel="noopener" style="color:var(--green);font-weight:700;text-decoration:underline">查看星巴克台灣官方菜單 ↗</a></p>
+      </div>
+    </section>
+
+    <section class="story">
+      <div class="wrap story-grid reveal"><div class="story-card"><div><span>☕ + 🍰</span><strong>好咖啡，也要有好甜點</strong></div></div><div class="story-copy"><span class="mini">Perfect Pairing</span><h2>甜點的最佳搭檔</h2><p>清爽果香適合搭配美式咖啡，奶油與堅果類甜點則能和拿鐵相互襯托；濃郁巧克力配上帶有烘焙香氣的咖啡，會讓可可風味更有層次。</p><div class="pair-list"><div class="pair">🍓 莓果甜點 × 美式咖啡</div><div class="pair">🌰 栗子甜點 × 經典拿鐵</div><div class="pair">🍋 柑橘甜點 × 冷萃咖啡</div><div class="pair">🍫 巧克力 × 摩卡咖啡</div></div></div></div>
+    </section>
+  </main>
+  <footer><div class="wrap">非星巴克官方網站｜品項名稱整理自星巴克台灣官網，介紹文字與視覺為設計示意；供應狀況以門市公告為準。</div></footer>
+  <script>
+    const tabs=document.querySelectorAll('.season-tab'),cards=document.querySelectorAll('.dessert');
+    tabs.forEach(tab=>tab.addEventListener('click',()=>{tabs.forEach(t=>t.classList.remove('active'));tab.classList.add('active');const season=tab.dataset.season;cards.forEach(card=>card.hidden=season!=='all'&&card.dataset.season!==season);}));
+    document.querySelectorAll('.heart').forEach(btn=>btn.addEventListener('click',()=>{btn.classList.toggle('liked');btn.setAttribute('aria-pressed',btn.classList.contains('liked'));}));
+    const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting)entry.target.classList.add('show')}),{threshold:.1});
+    document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+  </script>
+</body>
+</html>
